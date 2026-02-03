@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<SCL xmlns="http://www.iec.ch/61850/2006/SCL" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://www.iec.ch/61850/2006/SCL">
+    <Header id="SCL Example T1-1" nameStructure="IEDName"/>
+    <Substation name="S12" desc="Baden">
+    </Substation>
+    <Communication>
+        <SubNetwork name="W01" type="8-MMS">
+            <Text>Station bus</Text>
+            <BitRate unit="b/s">10</BitRate>
+            <ConnectedAP iedName="JSON" apName="S1">
+                <Address>
+                    <P type="IP">130.159.89.94</P>
+                    <P type="IP-SUBNET">255.255.255.0</P>
+                    <P type="IP-GATEWAY">10.0.0.101</P>
+                    <P type="OSI-TSEL">00000001</P>
+                    <P type="OSI-PSEL">01</P>
+                    <P type="OSI-SSEL">01</P>
+                </Address>
+                <SMV ldInst="C1" cbName="MSVCB01">
+                    <Address>
+                        <P type="MAC-Address">01-0C-CD-04-00-02</P>
+                        <P type="APPID">4000</P>
+                        <P type="VLAN-ID">123</P>
+                        <P type="VLAN-PRIORITY">4</P>
+                    </Address>
+                </SMV>
+                <GSE ldInst="C1" cbName="MGSECB01">
+                    <Address>
+                        <P type="MAC-Address">01-0C-CD-01-00-02</P>
+                        <P type="APPID">3001</P>
+                        <P type="VLAN-PRIORITY">4</P>
+                    </Address>
+                </GSE>
+            </ConnectedAP>
+            <ConnectedAP iedName="JSON2" apName="S1">
+                <Address>
+                    <P type="IP">130.159.89.94</P>
+                    <P type="IP-SUBNET">255.255.255.0</P>
+                    <P type="IP-GATEWAY">10.0.0.101</P>
+                    <P type="OSI-TSEL">00000001</P>
+                    <P type="OSI-PSEL">01</P>
+                    <P type="OSI-SSEL">01</P>
+                </Address>
+            </ConnectedAP>
+            <ConnectedAP iedName="JSON3" apName="S1">
+                <Address>
+                    <P type="IP">130.159.89.94</P>
+                    <P type="IP-SUBNET">255.255.255.0</P>
+                    <P type="IP-GATEWAY">10.0.0.101</P>
+                    <P type="OSI-TSEL">00000001</P>
+                    <P type="OSI-PSEL">01</P>
+                    <P type="OSI-SSEL">01</P>
+                </Address>
+            </ConnectedAP>
+            <ConnectedAP iedName="JSON4" apName="S1">
+                <Address>
+                    <P type="IP">130.159.89.94</P>
+                    <P type="IP-SUBNET">255.255.255.0</P>
+                    <P type="IP-GATEWAY">10.0.0.101</P>
+                    <P type="OSI-TSEL">00000001</P>
+                    <P type="OSI-PSEL">01</P>
+                    <P type="OSI-SSEL">01</P>
+                </Address>
+            </ConnectedAP>
+            <ConnectedAP iedName="JSON5" apName="S1">
+                <Address>
+                    <P type="IP">130.159.89.94</P>
+                    <P type="IP-SUBNET">255.255.255.0</P>
+                    <P type="IP-GATEWAY">10.0.0.101</P>
+                    <P type="OSI-TSEL">00000001</P>
+                    <P type="OSI-PSEL">01</P>
+                    <P type="OSI-SSEL">01</P>
+                </Address>
+            </ConnectedAP>
+        </SubNetwork>
+    </Communication>
+
+    <IED name="JSON">
+        <Services>
+            <DynAssociation/>
+            <GetDirectory/>
+            <GetDataObjectDefinition/>
+            <GetDataSetValue/>
+            <DataSetDirectory/>
+            <ReadWrite/>
+            <FileHandling/>
+            <ConfDataSet max="4" maxAttributes="50"/>
+            <ConfReportControl max="12"/>
+            <ReportSettings bufTime="Dyn" cbName="Conf" rptID="Dyn" datSet="Conf" intgPd="Dyn" optFields="Conf"/>
+            <ConfLogControl max="1"/>
+            <ConfLNs fixLnInst="true"/>
+            <GetCBValues/>
+        </Services>
+        <AccessPoint name="S1">
+            <Server>
+                <Authentication/>
+                <LDevice inst="C1">
+                    <LN0 lnType="LN0" lnClass="LLN0" inst="">
+                        <DataSet name="PhsMeas1">
+                            <FCDA ldInst="C1" prefix="" lnClass="TCTR" lnInst="1" fc="MX" doName="Amp" daName="instMag" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TCTR" lnInst="1" fc="MX" doName="Amp" daName="q" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TCTR" lnInst="2" fc="MX" doName="Amp" daName="instMag" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TCTR" lnInst="2" fc="MX" doName="Amp" daName="q" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TCTR" lnInst="3" fc="MX" doName="Amp" daName="instMag" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TCTR" lnInst="3" fc="MX" doName="Amp" daName="q" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TCTR" lnInst="4" fc="MX" doName="Amp" daName="instMag" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TCTR" lnInst="4" fc="MX" doName="Amp" daName="q" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TVTR" lnInst="1" fc="MX" doName="Vol" daName="instMag" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TVTR" lnInst="1" fc="MX" doName="Vol" daName="q" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TVTR" lnInst="2" fc="MX" doName="Vol" daName="instMag" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TVTR" lnInst="2" fc="MX" doName="Vol" daName="q" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TVTR" lnInst="3" fc="MX" doName="Vol" daName="instMag" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TVTR" lnInst="3" fc="MX" doName="Vol" daName="q" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TVTR" lnInst="4" fc="MX" doName="Vol" daName="instMag" />
+                            <FCDA ldInst="C1" prefix="" lnClass="TVTR" lnInst="4" fc="MX" doName="Vol" daName="q" />
+                        </DataSet>
+                        <SampledValueControl name="MSVCB01" datSet="PhsMeas1" smvID="0000MU0002" smpRate="4000" nofASDU="1" confRev="1">
+                          <SmvOpts refreshTime="false" sampleSynchronized="true" sampleRate="false" security="false" />
+                        </SampledValueControl>
+                        <GSEControl name="MGSECB01" datSet="PhsMeas1" appID="MGSECB01"/>
+                    </LN0>
+                    <!-- <LN lnType="LPHDa" lnClass="LPHD" inst="1">
+                    </LN> -->
+
+                    <LN lnType="IEC_61850_9_2LETCTR" lnClass="TCTR" inst="1"/>
+                    <LN lnType="IEC_61850_9_2LETCTR" lnClass="TCTR" inst="2"/>
+                    <LN lnType="IEC_61850_9_2LETCTR" lnClass="TCTR" inst="3"/>
+                    <LN lnType="IEC_61850_9_2LETCTR" lnClass="TCTR" inst="4"/>
+                    <LN lnType="IEC_61850_9_2LETVTR" lnClass="TVTR" inst="1"/>
+                    <LN lnType="IEC_61850_9_2LETVTR" lnClass="TVTR" inst="2"/>
+                    <LN lnType="IEC_61850_9_2LETVTR" lnClass="TVTR" inst="3"/>
+                    <LN lnType="IEC_61850_9_2LETVTR" lnClass="TVTR" inst="4"/>
+
+                    <!-- <LN lnType="exampleMMXU" lnClass="MMXU" inst="1"/>
+                    <LN lnType="exampleMSQI" lnClass="MSQI" inst="1"/> -->
+
+                    <LN lnType="exampleJSON" lnClass="JSON" inst="1">
+                        <DOI name="Ind">
+                            <DAI name="EmulatedAlarmThreshold">
+                                <Val>10</Val>
+                            </DAI>
+                            <DAI name="EmulatedTripThreshold">
+                                <Val>20</Val>
+                            </DAI>
+                        </DOI>
+                        <DOI name="Attr">
+                            <DAI name="Manufacturer">
+                                <Val>Alstom</Val>
+                            </DAI>
+                            <DAI name="RelayType">
+                                <Val>P545</Val>
+                            </DAI>
+                            <DAI name="Location">
+                                <Val>Bay 1</Val>
+                            </DAI>
+                        </DOI>
+                    </LN>
+                </LDevice>
+            </Server>
+        </AccessPoint>
+    </IED>
+
+    <IED name="JSON2">
+        <Services>
+            <DynAssociation/>
+            <GetDirectory/>
+            <GetDataObjectDefinition/>
+            <GetDataSetValue/>
+            <DataSetDirectory/>
+            <ReadWrite/>
+            <FileHandling/>
+            <ConfDataSet max="4" maxAttributes="50"/>
+            <ConfReportControl max="12"/>
+            <ReportSettings bufTime="Dyn" cbName="Conf" rptID="Dyn" datSet="Conf" intgPd="Dyn" optFields="Conf"/>
+            <ConfLogControl max="1"/>
+            <ConfLNs fixLnInst="true"/>
+            <GetCBValues/>
+        </Services>
+        <AccessPoint name="S1">
+            <Server>
+                <Authentication/>
+                <LDevice inst="C1">
+                    <LN0 lnType="LN0" lnClass="LLN0" inst="">
+                    </LN0>
+                    <!-- <LN lnType="LPHDa" lnClass="LPHD" inst="1">
+                    </LN> -->
+
+                    <!-- <LN lnType="exampleMMXU" lnClass="MMXU" inst="1"/>
+                    <LN lnType="exampleMSQI" lnClass="MSQI" inst="1"/> -->
+
+                    <LN lnType="exampleJSON" lnClass="JSON" inst="1">
+                        <DOI name="Ind">
+                            <DAI name="EmulatedAlarmThreshold">
+                                <Val>10</Val>
+                            </DAI>
+                            <DAI name="EmulatedTripThreshold">
+                                <Val>3000</Val>
+                            </DAI>
+                        </DOI>
+                        <DOI name="Attr">
+                            <DAI name="Manufacturer">
+                                <Val>Alstom</Val>
+                            </DAI>
+                            <DAI name="RelayType">
+                                <Val>P545</Val>
+                            </DAI>
+                            <DAI name="Location">
+                                <Val>Bay 2</Val>
+                            </DAI>
+                        </DOI>
+                    </LN>
+                </LDevice>
+            </Server>
+        </AccessPoint>
+    </IED>
+
+    <IED name="JSON3">
+        <Services>
+            <DynAssociation/>
+            <GetDirectory/>
+            <GetDataObjectDefinition/>
+            <GetDataSetValue/>
+            <DataSetDirectory/>
+            <ReadWrite/>
+            <FileHandling/>
+            <ConfDataSet max="4" maxAttributes="50"/>
+            <ConfReportControl max="12"/>
+            <ReportSettings bufTime="Dyn" cbName="Conf" rptID="Dyn" datSet="Conf" intgPd="Dyn" optFields="Conf"/>
+            <ConfLogControl max="1"/>
+            <ConfLNs fixLnInst="true"/>
+            <GetCBValues/>
+        </Services>
+        <AccessPoint name="S1">
+            <Server>
+                <Authentication/>
+                <LDevice inst="C1">
+                    <LN0 lnType="LN0" lnClass="LLN0" inst="">
+                    </LN0>
+                    <!-- <LN lnType="LPHDa" lnClass="LPHD" inst="1">
+                    </LN> -->
+
+                    <!-- <LN lnType="exampleMMXU" lnClass="MMXU" inst="1"/>
+                    <LN lnType="exampleMSQI" lnClass="MSQI" inst="1"/> -->
+
+                    <LN lnType="exampleJSON" lnClass="JSON" inst="1">
+                        <DOI name="Ind">
+                            <DAI name="EmulatedAlarmThreshold">
+                                <Val>20</Val>
+                            </DAI>
+                            <DAI name="EmulatedTripThreshold">
+                                <Val>20</Val>
+                            </DAI>
+                        </DOI>
+                        <DOI name="Attr">
+                            <DAI name="Manufacturer">
+                                <Val>ABB</Val>
+                            </DAI>
+                            <DAI name="RelayType">
+                                <Val>REF615</Val>
+                            </DAI>
+                            <DAI name="Location">
+                                <Val>Bay 1</Val>
+                            </DAI>
+                        </DOI>
+                    </LN>
+                </LDevice>
+            </Server>
+        </AccessPoint>
+    </IED>
+
+    <IED name="JSON4">
+        <Services>
+            <DynAssociation/>
+            <GetDirectory/>
+            <GetDataObjectDefinition/>
+            <GetDataSetValue/>
+            <DataSetDirectory/>
+            <ReadWrite/>
+            <FileHandling/>
+            <ConfDataSet max="4" maxAttributes="50"/>
+            <ConfReportControl max="12"/>
+            <ReportSettings bufTime="Dyn" cbName="Conf" rptID="Dyn" datSet="Conf" intgPd="Dyn" optFields="Conf"/>
+            <ConfLogControl max="1"/>
+            <ConfLNs fixLnInst="true"/>
+            <GetCBValues/>
+        </Services>
+        <AccessPoint name="S1">
+            <Server>
+                <Authentication/>
+                <LDevice inst="C1">
+                    <LN0 lnType="LN0" lnClass="LLN0" inst="">
+                    </LN0>
+                    <!-- <LN lnType="LPHDa" lnClass="LPHD" inst="1">
+                    </LN> -->
+
+                    <!-- <LN lnType="exampleMMXU" lnClass="MMXU" inst="1"/>
+                    <LN lnType="exampleMSQI" lnClass="MSQI" inst="1"/> -->
+
+                    <LN lnType="exampleJSON" lnClass="JSON" inst="1">
+                        <DOI name="Ind">
+                            <DAI name="EmulatedAlarmThreshold">
+                                <Val>30</Val>
+                            </DAI>
+                            <DAI name="EmulatedTripThreshold">
+                                <Val>30</Val>
+                            </DAI>
+                        </DOI>
+                        <DOI name="Attr">
+                            <DAI name="Manufacturer">
+                                <Val>ABB</Val>
+                            </DAI>
+                            <DAI name="RelayType">
+                                <Val>REF615</Val>
+                            </DAI>
+                            <DAI name="Location">
+                                <Val>Bay 2</Val>
+                            </DAI>
+                        </DOI>
+                    </LN>
+                </LDevice>
+            </Server>
+        </AccessPoint>
+    </IED>
+
+    <IED name="JSON5">
+        <Services>
+            <DynAssociation/>
+            <GetDirectory/>
+            <GetDataObjectDefinition/>
+            <GetDataSetValue/>
+            <DataSetDirectory/>
+            <ReadWrite/>
+            <FileHandling/>
+            <ConfDataSet max="4" maxAttributes="50"/>
+            <ConfReportControl max="12"/>
+            <ReportSettings bufTime="Dyn" cbName="Conf" rptID="Dyn" datSet="Conf" intgPd="Dyn" optFields="Conf"/>
+            <ConfLogControl max="1"/>
+            <ConfLNs fixLnInst="true"/>
+            <GetCBValues/>
+        </Services>
+        <AccessPoint name="S1">
+            <Server>
+                <Authentication/>
+                <LDevice inst="C1">
+                    <LN0 lnType="LN0" lnClass="LLN0" inst="">
+                    </LN0>
+                    <!-- <LN lnType="LPHDa" lnClass="LPHD" inst="1">
+                    </LN> -->
+
+                    <!-- <LN lnType="exampleMMXU" lnClass="MMXU" inst="1"/>
+                    <LN lnType="exampleMSQI" lnClass="MSQI" inst="1"/> -->
+
+                    <LN lnType="exampleJSON" lnClass="JSON" inst="1">
+                        <DOI name="Ind">
+                            <DAI name="EmulatedAlarmThreshold">
+                                <Val>300</Val>
+                            </DAI>
+                            <DAI name="EmulatedTripThreshold">
+                                <Val>3000</Val>
+                            </DAI>
+                        </DOI>
+                        <DOI name="Attr">
+                            <DAI name="Manufacturer">
+                                <Val>Toshiba</Val>
+                            </DAI>
+                            <DAI name="RelayType">
+                                <Val>GRB100</Val>
+                            </DAI>
+                            <DAI name="Location">
+                                <Val>Bay 3</Val>
+                            </DAI>
+                        </DOI>
+                    </LN>
+                </LDevice>
+            </Server>
+        </AccessPoint>
+    </IED>
+
+    <DataTypeTemplates>
+        <LNodeType id="IEC_61850_9_2LETCTR" lnClass="TCTR">
+            <DO name="Amp" type="IEC_61850_9_2LESAVAmp"/>
+        </LNodeType>
+        <LNodeType id="IEC_61850_9_2LETVTR" lnClass="TVTR">
+            <DO name="Vol" type="IEC_61850_9_2LESAVVol"/>
+        </LNodeType>
+
+        <LNodeType id="LN0" lnClass="LLN0">
+            <DO name="Mod" type="myMod"/>
+            <DO name="Health" type="myHealth"/>
+            <DO name="Beh" type="myBeh"/>
+            <DO name="NamPlt" type="myLPL"/>
+        </LNodeType>
+        <LNodeType id="LPHDa" lnClass="LPHD">
+            <DO name="Health" type="myHealth"/>
+            <DO name="Beh" type="myBeh"/>
+            <DO name="NamPlt" type="myLPL"/>
+            <DO name="PhyNam" type="myDPL"/>
+            <DO name="PhyHealth" type="myINS"/>
+            <DO name="Proxy" type="mySPS"/>
+        </LNodeType>
+
+        <!-- <LNodeType id="MMXUa" lnClass="MMXU">
+            <DO name="Mod" type="myMod"/>
+            <DO name="Health" type="myHealth"/>
+            <DO name="Beh" type="myBeh"/>
+            <DO name="Amps" type="myMV"/>
+            <DO name="Volts" type="myMV"/>
+        </LNodeType> -->
+        <LNodeType id="exampleMMXU" lnClass="MMXU">
+            <!-- <DO name="Mod" type="myMod"/>
+            <DO name="Health" type="myHealth"/>
+            <DO name="Beh" type="myBeh"/> -->
+            <DO name="PhV" type="jsonWYE"/>
+            <DO name="A" type="jsonWYE"/>
+            <DO name="Hz" type="myMV"/>
+        </LNodeType>
+        <LNodeType id="exampleMSQI" lnClass="MSQI">
+            <DO name="SeqA" type="jsonWYE"/>
+            <DO name="SeqV" type="jsonWYE"/>
+        </LNodeType>
+
+        <LNodeType id="exampleJSON" lnClass="JSON">
+<!--            <DO name="Mod" type="myMod"/>
+            <DO name="Health" type="myHealth"/>
+            <DO name="Beh" type="myBeh"/> -->
+            <DO name="PhV" type="jsonWYE"/>
+            <DO name="V1" type="jsonWYE"/>
+            <DO name="SeqV" type="jsonWYE"/>
+            <DO name="A1" type="jsonWYE"/>
+            <DO name="SeqA" type="jsonWYE"/>
+            <DO name="Hz" type="jsonFloat"/>
+            <DO name="Ind" type="jsonIndications"/>
+            <DO name="Attr" type="jsonAttributes"/>
+        </LNodeType>
+        <!-- <LNodeType id="exampleRMXU" lnClass="RMXU">
+            <DO name="Mod" type="myMod"/>
+            <DO name="Health" type="myHealth"/>
+            <DO name="Beh" type="myBeh"/>
+            <DO name="AmpLocPhsA" type="simpleSAV"/>
+            <DO name="AmpLocPhsB" type="simpleSAV"/>
+            <DO name="AmpLocPhsC" type="simpleSAV"/>
+        </LNodeType> -->
+
+        <DOType id="IEC_61850_9_2LESAVAmp" cdc="SAV">
+            <DA name="instMag" bType="Struct" type="IEC_61850_9_2LEAV" fc="MX"/>
+            <DA name="q" bType="Quality" fc="MX"/>
+            <DA name="sVC" bType="Struct" type="IEC_61850_9_2LEsVCAmp" fc="CF"/>
+        </DOType>
+        <DOType id="IEC_61850_9_2LESAVVol" cdc="SAV">
+            <DA name="instMag" bType="Struct" type="IEC_61850_9_2LEAV" fc="MX"/>
+            <DA name="q" bType="Quality" fc="MX"/>
+            <DA name="sVC" bType="Struct" type="IEC_61850_9_2LEsVCVol" fc="CF"/>
+        </DOType>
+
+        <DOType id="myMod" cdc="INC">
+            <DA name="ctlVal" fc="CO" bType="Enum" type="Mod"/>
+            <DA name="stVal" fc="ST" dchg="true" bType="Enum" type="Mod"/>
+            <DA name="q" fc="ST" bType="Quality" dchg="true"/>
+            <DA name="t" fc="ST" bType="Timestamp" dchg="true"/>
+        </DOType>
+        <DOType id="myHealth" cdc="INS">
+            <DA name="stVal" fc="ST" bType="Enum" dchg="true" type="Health"/>
+        </DOType>
+        <DOType id="myBeh" cdc="INS">
+            <DA name="stVal" fc="ST" bType="Enum" dchg="true" type="Beh"/>
+        </DOType>
+        <DOType id="myINS" cdc="INS">
+            <DA name="stVal" fc="ST" bType="INT32" dchg="true"/>
+        </DOType>
+        <DOType id="myLPL" cdc="LPL">
+            <DA name="ldNs" fc="EX" bType="VisString255">
+                <Val>IEC61850-7-4:2003</Val>
+            </DA>
+            <DA name="configRev" fc="DC" bType="VisString255">
+                <Val>Rev 3.45</Val>
+            </DA>
+        </DOType>
+        <DOType id="myDPL" cdc="DPL">
+            <DA name="vendor" fc="DC" bType="VisString255">
+                <Val></Val>
+            </DA>
+            <DA name="hwRev" fc="DC" bType="VisString255">
+                <Val>Rev 1.0</Val>
+            </DA>
+            <DA name="serNum" fc="DC" bType="VisString255">
+                <Val></Val>
+            </DA>
+            <DA name="model" fc="DC" bType="VisString255">
+                <Val></Val>
+            </DA>
+            <DA name="location" fc="DC" bType="VisString255">
+                <Val></Val>
+            </DA>
+        </DOType>
+        <DOType id="myPos" cdc="DPC">
+            <DA name="stVal" fc="ST" bType="Dbpos" dchg="true" type="Dbpos"/>
+            <DA name="q" fc="ST" bType="Quality" qchg="true"/>
+            <DA name="t" fc="ST" bType="Timestamp"/>
+            <DA name="ctlVal" fc="CO" bType="BOOLEAN"/>
+        </DOType>
+        <DOType id="mySPS" cdc="SPS">
+            <DA name="stVal" fc="ST" bType="INT32" dchg="true">
+                <Val>178</Val>
+            </DA>
+            <DA name="q" fc="ST" bType="Quality" qchg="true"/>
+            <DA name="t" fc="ST" bType="Timestamp"/>
+        </DOType>
+        <DOType id="myMV" cdc="MV">
+            <DA name="mag" fc="MX" bType="Struct" type="myAnalogValue" dchg="false"/>
+            <DA name="q" fc="MX" bType="Quality" qchg="true"/>
+            <DA name="t" fc="MX" bType="Timestamp"/>
+            <DA name="sVC" fc="CF" bType="Struct" type="ScaledValueConfig" dchg="false"/>
+            <DA name="int1" fc="MX" bType="INT32" qchg="true"/>
+            <DA name="int2" fc="MX" bType="INT32" qchg="true"/>
+            <DA name="int3" fc="MX" bType="INT32" qchg="true"/>
+        </DOType>
+        <DOType id="simpleMV" cdc="MV">
+            <DA name="mag" fc="MX" bType="FLOAT32" dchg="true"/>
+            <DA name="q" fc="MX" bType="Quality" qchg="true"/>
+            <DA name="t" fc="MX" bType="Timestamp"/>
+            <DA name="sVC" fc="CF" bType="Struct" type="ScaledValueConfig" dchg="true"/>
+        </DOType>
+        <DOType id="simpleCMV" cdc="CMV">
+            <DA name="cVal" fc="MX" bType="Struct" type="simpleVector" dchg="true"/>
+            <DA name="q" fc="MX" bType="Quality" qchg="true"/>
+            <DA name="t" fc="MX" bType="Timestamp"/>
+            <SDO name="testSecondLayerSDO" type="mySPS"/>
+            <DA name="testInteger" fc="ST" bType="INT32" dchg="true">
+                <Val>-1234</Val>
+            </DA>
+            <DA name="testBoolean" fc="ST" bType="BOOLEAN" dchg="true">
+                <Val>1</Val>
+            </DA>
+        </DOType>
+        <DOType id="jsonCMV" cdc="CMV">
+            <DA name="cVal" fc="MX" bType="Struct" type="simpleVector" dchg="true"/>
+            <DA name="q" fc="MX" bType="Quality" qchg="true"/>
+            <DA name="t" fc="MX" bType="Timestamp"/>
+        </DOType>
+        <DOType id="jsonWYE" cdc="WYE">
+            <SDO name="phsA" type="jsonCMV"/>
+            <SDO name="phsB" type="jsonCMV"/>
+            <SDO name="phsC" type="jsonCMV"/>
+            <SDO name="neut" type="jsonCMV"/>
+        </DOType>
+        <DOType id="jsonIndications" cdc="IND">
+            <DA name="NumOfAlarms" fc="ST" bType="INT32">
+                <Val>0</Val>
+            </DA>
+            <DA name="Trip" fc="ST" bType="BOOLEAN">
+                <Val>false</Val>
+            </DA>
+            <DA name="EmulatedAlarmThreshold" fc="ST" bType="INT32">
+                <Val>100</Val>
+            </DA>
+            <DA name="EmulatedTripThreshold" fc="ST" bType="INT32">
+                <Val>1000</Val>
+            </DA>
+            <DA name="ResetIndications" fc="ST" bType="BOOLEAN">
+                <Val>false</Val>
+            </DA>
+            <DA name="LEDTest" fc="ST" bType="BOOLEAN">
+                <Val>false</Val>
+            </DA>
+        </DOType>
+        <DOType id="jsonAttributes" cdc="IND">
+            <DA name="Manufacturer" fc="ST" bType="VisString255">
+                <Val>Alstom</Val>
+            </DA>
+            <DA name="RelayType" fc="ST" bType="VisString255">
+                <Val>P545</Val>
+            </DA>
+            <DA name="ConfVer" fc="ST" bType="VisString255">
+                <Val>4</Val>
+            </DA>
+<!--             <DA name="IPAddr" fc="ST" bType="VisString255">
+                <Val>192.168.2.20</Val>
+            </DA> -->
+            <DA name="Location" fc="ST" bType="VisString255">
+                <Val>Bay 1</Val>
+            </DA>
+            <DA name="ActiveSettingGroup" fc="ST" bType="INT32">
+                <Val>1</Val>
+            </DA>
+            <DA name="NumOfSettingGroups" fc="ST" bType="INT32">
+                <Val>4</Val>
+            </DA>
+        </DOType>
+        <DOType id="simpleWYE" cdc="WYE">
+            <SDO name="phsA" type="simpleCMV"/>
+            <SDO name="phsB" type="simpleCMV"/>
+            <SDO name="phsC" type="simpleCMV"/>
+            <SDO name="neut" type="simpleCMV"/>
+            <!--<DA name="phsA" fc="MX" bType="Struct" type="simpleCMV" dchg="true"/>
+            <DA name="phsB" fc="MX" bType="Struct" type="simpleCMV" dchg="true"/>
+            <DA name="phsC" fc="MX" bType="Struct" type="simpleCMV" dchg="true"/>-->
+        </DOType>
+        <DOType id="myCMV" cdc="CMV">
+            <DA name="cVal" fc="MX" bType="Struct" type="myVector" dchg="true"/>
+            <DA name="q" fc="MX" bType="Quality" qchg="true"/>
+            <DA name="t" fc="MX" bType="Timestamp"/>
+        </DOType>
+        <DOType id="mySEQ" cdc="SEQ">
+            <SDO name="c1" type="myCMV"/>
+            <SDO name="c2" type="myCMV"/>
+            <SDO name="c3" type="myCMV"/>
+            <DA name="seqT" fc="MX" bType="Enum" type="seqT"/>
+        </DOType>
+        <DOType id="mySAV" cdc="SAV">
+            <DA name="instMag" fc="MX" bType="Struct" type="myAnalogValue"/>
+            <DA name="q" fc="MX" bType="Quality" qchg="true"/>
+        </DOType>
+        <DOType id="simpleSAV" cdc="SAV">
+            <DA name="instMag" fc="MX" bType="Struct" type="myAnalogValue"/>
+            <DA name="q" fc="MX" bType="Quality" qchg="true"/>
+        </DOType>
+        <DOType id="jsonFloat" cdc="SAV">
+            <DA name="mag" bType="FLOAT32"/>
+        </DOType>
+
+        <DAType id="IEC_61850_9_2LEAV">
+            <BDA name="i" bType="INT32"/>
+        </DAType>
+        <DAType id="IEC_61850_9_2LEsVCAmp">
+            <BDA name="scaleFactor" bType="FLOAT32">
+                <Val>0.001</Val>
+            </BDA>
+            <BDA name="offset" bType="FLOAT32">
+                <Val>0</Val>
+            </BDA>
+        </DAType>
+        <DAType id="IEC_61850_9_2LEsVCVol">
+            <BDA name="scaleFactor" bType="FLOAT32">
+                <Val>0.01</Val>
+            </BDA>
+            <BDA name="offset" bType="FLOAT32">
+                <Val>0</Val>
+            </BDA>
+        </DAType>
+
+        <DAType id="myAnalogValue">
+            <BDA name="f" bType="FLOAT32">
+                 <Val>1.024</Val>
+            </BDA>
+        </DAType>
+        <DAType id="ScaledValueConfig">
+            <BDA name="scaleFactor" bType="FLOAT32"/>
+            <BDA name="offset" bType="FLOAT32"/>
+        </DAType>
+        <DAType id="myVector">
+            <BDA name="mag" bType="Struct" type="myAnalogValue"/>
+            <BDA name="ang" bType="Struct" type="myAnalogValue"/>
+        </DAType>
+        <DAType id="simpleVector">
+            <BDA name="mag" bType="Struct" type="myAnalogValue"/>
+            <BDA name="ang" bType="Struct" type="myAnalogValue"/>
+        </DAType>
+        <EnumType id="ACDdir">
+            <EnumVal ord="0">unknown</EnumVal>
+            <EnumVal ord="1">forward</EnumVal>
+            <EnumVal ord="2">backward</EnumVal>
+            <EnumVal ord="3">both</EnumVal>
+        </EnumType>
+        <EnumType id="seqT">
+            <EnumVal ord="0">pos-neg-zero</EnumVal>
+            <EnumVal ord="1">dir-quad-zero</EnumVal>
+        </EnumType>
+        <!-- <EnumType id="Dbpos">
+            <EnumVal ord="0">intermediate</EnumVal>
+            <EnumVal ord="1">off</EnumVal>
+            <EnumVal ord="2">on</EnumVal>
+            <EnumVal ord="3">bad</EnumVal>
+        </EnumType> -->
+        <EnumType id="Tcmd">
+            <EnumVal ord="0">stop</EnumVal>
+            <EnumVal ord="1">lower</EnumVal>
+            <EnumVal ord="2">higher</EnumVal>
+            <EnumVal ord="3">reserved</EnumVal>
+        </EnumType>
+        <EnumType id="Beh">
+            <EnumVal ord="1">on</EnumVal>
+            <EnumVal ord="2">blocked</EnumVal>
+            <EnumVal ord="3">test</EnumVal>
+            <EnumVal ord="4">test/blocked</EnumVal>
+            <EnumVal ord="5">off</EnumVal>
+        </EnumType>
+        <EnumType id="Mod">
+            <EnumVal ord="1">on</EnumVal>
+            <EnumVal ord="2">blocked</EnumVal>
+            <EnumVal ord="3">test</EnumVal>
+            <EnumVal ord="4">test/blocked</EnumVal>
+            <EnumVal ord="5">off</EnumVal>
+        </EnumType>
+        <EnumType id="Health">
+            <EnumVal ord="1">Ok</EnumVal>
+            <EnumVal ord="2">Warning</EnumVal>
+            <EnumVal ord="3">Alarm</EnumVal>
+        </EnumType>
+    </DataTypeTemplates>
+</SCL>

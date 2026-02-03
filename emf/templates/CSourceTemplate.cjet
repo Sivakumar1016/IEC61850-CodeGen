@@ -1,0 +1,21 @@
+<%@ jet package="rapid61850.templates" imports="rapid61850.CSource java.util.Iterator rapid61850.CFunction" class="CSourceTemplate" %>
+<% CSource header = (CSource) argument; %>
+<%=
+header.getIncludes()
+%>
+
+<%=
+header.instances.toString()
+%>
+
+<%
+Iterator<CFunction> functions = header.functions.iterator();
+while (functions.hasNext()) {
+	CFunction function = functions.next();
+%>
+<%=function.toString()%>
+<%}%>
+
+<%=
+header.manualFunctions.toString()
+%>
